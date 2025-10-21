@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>App Preview</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 0; }
+      header { padding: 16px 20px; background: #111; color: #fff; }
+      main { padding: 20px; }
+      .card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; }
+      .muted { color: #6b7280; }
+      code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Preview</strong>
+    </header>
+    <main>
+      <div class="card">
+        <div class="muted" style="margin-bottom:8px;">Loading data from <code>webflow_comp_02.js</code>…</div>
+        <div id="out">Preparing…</div>
+        <div class="muted" style="margin-top:12px;">Tip: Open DevTools and inspect <code>window.webflowData</code>.</div>
+      </div>
+    </main>
+
+    <!-- Load one of the available bundles -->
+    <script src="./webflow_comp_02.js"></script>
+    <script>
+      (function () {
+        var out = document.getElementById('out');
+        try {
+          var present = (typeof secfaq_mia !== 'undefined') ? secfaq_mia : null;
+          if (!present) {
+            out.textContent = 'No known data found. Ensure the JS file defines a global variable.';
+            return;
+          }
+          var payload = present && present.payload ? present.payload : {};
+          var nodes = Array.isArray(payload.nodes) ? payload.nodes.length : 0;
+          var styles = Array.isArray(payload.styles) ? payload.styles.length : 0;
+          var ix2 = payload.ix2 ? 'yes' : 'no';
+          out.textContent = 'Loaded secfaq_mia ✓  nodes=' + nodes + ', styles=' + styles + ', ix2=' + ix2;
+          window.webflowData = present;
+        } catch (e) {
+          out.textContent = 'Error: ' + (e && e.message ? e.message : String(e));
+        }
+      })();
+    </script>
+  </body>
+</html>
